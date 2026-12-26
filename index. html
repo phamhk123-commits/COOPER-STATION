@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cooper Station — Đặt Phòng Box &amp; Cinema Tự Động</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #F6EFE0;
+      --paper: #FFFBF2;
+      --red: #8C2318;
+      --red-dark: #6B1810;
+      --brown: #3E1F16;
+      --amber: #D98C2B;
+      --amber-soft: #FBE9C6;
+      --couple: #C4533C;
+      --green: #1F6E4A;
+      --green-soft: #DDF3E8;
+      --blue: #1E5AA8;
+      --blue-soft: #E0ECFC;
+      --border: #D9C8AA;
+      --muted: #765B4B;
+      --shadow: 0 4px 16px rgba(62, 31, 22, 0.08);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--cream); color: var(--brown); font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif; line-height: 1.5; }
+    button, input, select, textarea { font-family: inherit; font-size: 15px; }
+    a { color: var(--red); text-decoration: none; }
+
+    .checker {
+      height: 14px;
+      background: repeating-conic-gradient(#241712 0% 25%, #FFFBF2 0% 50%) 0 0 / 20px 20px;
+      border-top: 2px solid var(--brown);
+      border-bottom: 2px solid var(--brown);
+    }
+
+    header.brand {
+      background: var(--paper);
+      padding: 16px 16px 12px;
+      text-align: center;
+      border-bottom: 2px solid var(--border);
+    }
+    .brand-badge {
+      display: inline-block;
+      border: 3px solid var(--red);
+      border-radius: 14px;
+      padding: 6px 22px;
+      background: var(--paper);
+      box-shadow: 0 3px 0 var(--brown);
+    }
+    .brand-badge h1 {
+      margin: 0;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(28px, 6vw, 40px);
+      letter-spacing: 1px;
+      color: var(--red);
+      line-height: 1;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--brown);
+      margin-top: 3px;
+    }
+    .brand-meta {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      gap: 10px 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .brand-meta strong { color: var(--brown); }
+
+    nav.tabs {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--brown);
+      display: flex;
+      overflow-x: auto;
+      gap: 4px;
+      padding: 6px 8px;
+      justify-content: safe center;
+      scrollbar-width: none;
+    }
+    nav.tabs::-webkit-scrollbar { display: none; }
+    nav.tabs button {
+      flex: 0 0 auto;
+      border: none;
+      background: transparent;
+      color: #F6EFE0;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: .15s;
+    }
+    nav.tabs button.active {
+      background: var(--amber);
+      color: #241712;
+      font-weight: 700;
+    }
+    nav.tabs button:hover:not(.active) { background: rgba(255,255,255,.12); }
+
+    main { max-width: 1040px; margin: 0 auto; padding: 16px 14px 48px; }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn .18s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    .card {
+      background: var(--paper);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 26px;
+      letter-spacing: .5px;
+      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .card h3 { margin: 14px 0 8px; font-size: 16px; color: var(--brown); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 720px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .card { padding: 14px; }
+    }
+
+    label.field { display: block; font-size: 13px; font-weight: 600; color: var(--brown); margin-bottom: 5px; }
+    input[type="text"], input[type="tel"], input[type="date"], input[type="password"], select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--brown);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--red); }
+
+    .type-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 520px) { .type-cards { grid-template-columns: 1fr; } }
+    .type-card {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      background: #fff;
+      text-align: left;
+      transition: .15s;
+    }
+    .type-card.selected { border-color: var(--red); background: #FFF4EC; box-shadow: 0 3px 0 var(--red); }
+    .type-card.couple.selected { border-color: var(--couple); background: #FFF1EE; box-shadow: 0 3px 0 var(--couple); }
+    .type-card .tc-title { font-weight: 700; font-size: 16px; color: var(--brown); display: flex; justify-content: space-between; align-items: center; }
+    .type-card .tc-dep { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--amber-soft); color: var(--brown); }
+    .type-card .tc-desc { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 12px;
+      padding: 11px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .12s;
+    }
+    .btn-primary { background: var(--red); color: #fff; box-shadow: 0 3px 0 var(--brown); }
+    .btn-primary:hover { background: var(--red-dark); }
+    .btn-primary:disabled { background: #B8A59A; box-shadow: none; cursor: not-allowed; }
+    .btn-amber { background: var(--amber); color: #241712; }
+    .btn-outline { background: #fff; color: var(--brown); border: 2px solid var(--border); }
+    .btn-outline:hover { border-color: var(--brown); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-danger { background: #B42318; color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+    .btn-block { width: 100%; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .pill-free { background: var(--green-soft); color: var(--green); }
+    .pill-hold { background: var(--amber-soft); color: #8A5300; }
+    .pill-verify { background: var(--blue-soft); color: var(--blue); }
+    .pill-confirmed { background: #F9DDD9; color: var(--red-dark); }
+    .pill-in { background: #1F6E4A; color: #fff; }
+    .pill-cancel { background: #ECE5DC; color: #6F6258; }
+
+    .notice {
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      margin: 10px 0;
+      border: 1.5px solid;
+    }
+    .notice-ok { background: var(--green-soft); border-color: #93D2B3; color: #134E34; }
+    .notice-warn { background: var(--amber-soft); border-color: #E3B76B; color: #6E4100; }
+    .notice-err { background: #FDE4E1; border-color: #E69A92; color: #7A1A12; }
+    .notice-info { background: var(--blue-soft); border-color: #A6C3EE; color: #164480; }
+
+    .summary-box {
+      background: #FFF6E6;
+      border: 2px dashed var(--amber);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+    .sum-row { display: flex; justify-content: space-between; font-size: 14px; margin: 4px 0; gap: 10px; }
+    .sum-row.total { border-top: 1.5px dashed var(--border); padding-top: 8px; margin-top: 8px; font-weight: 700; font-size: 16px; color: var(--red); }
+
+    /* Gantt Timeline */
+    .timeline-wrap { overflow-x: auto; border: 2px solid var(--border); border-radius: 14px; background: #fff; }
+    .timeline-inner { min-width: 780px; }
+    .tl-head, .tl-row { display: grid; grid-template-columns: 128px 1fr; }
+    .tl-head { background: var(--brown); color: #F6EFE0; font-size: 11.5px; font-weight: 700; }
+    .tl-label {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      padding: 10px 8px;
+      font-weight: 700;
+      font-size: 13px;
+      border-right: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .tl-head .tl-label { background: var(--brown); color: #F6EFE0; border-right-color: rgba(255,255,255,.2); }
+    .tl-row .tl-label { background: var(--paper); }
+    .tl-row { border-top: 1px solid var(--border); }
+    .tl-hours { position: relative; display: flex; }
+    .tl-hours span { flex: 1; text-align: left; padding: 8px 0 8px 3px; border-left: 1px solid rgba(255,255,255,.16); }
+    .tl-track {
+      position: relative;
+      height: 54px;
+      background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(100% / var(--hours) - 1px), #EFE5D3 calc(100% / var(--hours) - 1px), #EFE5D3 calc(100% / var(--hours)));
+      cursor: pointer;
+    }
+    .tl-track:hover { background-color: #FFF9EE; }
+    .tl-block {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      border-radius: 8px;
+      padding: 3px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.25;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1.5px solid rgba(0,0,0,.15);
+      box-shadow: 0 1px 3px rgba(0,0,0,.1);
+      z-index: 2;
+    }
+    .tl-block.st-pending_payment { background: #FBE9C6; color: #7C4B00; border-color: #D98C2B; }
+    .tl-block.st-pending_verify { background: #DCEBFE; color: #154280; border-color: #3B7DDD; }
+    .tl-block.st-confirmed { background: #8C2318; color: #fff; border-color: #5C150E; }
+    .tl-block.st-checked_in { background: #1F6E4A; color: #fff; border-color: #13472F; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12.5px; margin: 10px 0 4px; color: var(--muted); }
+    .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: middle; margin-right: 4px; border: 1px solid rgba(0,0,0,.15); }
+
+    /* Payment & Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(36, 23, 18, .65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--paper);
+      border: 3px solid var(--brown);
+      border-radius: 18px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 18px;
+      box-shadow: 0 12px 32px rgba(0,0,0,.3);
+      position: relative;
+    }
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      border: none;
+      background: #EDE3D0;
+      color: var(--brown);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .qr-box {
+      text-align: center;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin: 10px 0;
+    }
+    .qr-box img { max-width: 240px; width: 100%; height: auto; border-radius: 8px; }
+    .copy-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 6px 0;
+      font-size: 13.5px;
+    }
+    .copy-line strong { word-break: break-all; }
+
+    /* Tables */
+    table.price-tbl { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 6px 0; }
+    table.price-tbl th, table.price-tbl td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    table.price-tbl th { background: var(--amber-soft); color: var(--brown); font-weight: 700; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi { background: #fff; border: 2px solid var(--border); border-radius: 12px; padding: 10px 12px; text-align: center; }
+    .kpi .num { font-family: 'Barlow Condensed', sans-serif; font-size: 30px; color: var(--red); line-height: 1; }
+    .kpi .lbl { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    .booking-item {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .bi-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+    .bi-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 18px 14px 28px;
+    }
+    .sync-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; background: var(--amber); vertical-align: middle; }
+    .sync-dot.live { background: var(--green); }
+  </style>
+</head>
+<body>
+  <div class="checker"></div>
+  <header class="brand">
+    <div class="brand-badge">
+      <h1>COOPER STATION</h1>
+      <div class="brand-sub">BOX • FOOD • COFFEE</div>
+    </div>
+    <div class="brand-meta">
+      <span>📍 Đường Tân Việt Hòa, TP. Cao Lãnh (Gần ĐH Đồng Tháp)</span>
+      <span>📞 Hotline / Zalo: <a href="tel:0336000110"><strong>0336000110</strong></a></span>
+      <span>⏰ <strong id="hdrHours">08:00 – 23:00</strong></span>
+    </div>
+  </header>
+
+  <nav class="tabs" id="mainNav">
+    <button data-tab="dat-phong" class="active">🛎️ Đặt phòng</button>
+    <button data-tab="lich">📅 Lịch phòng trống</button>
+    <button data-tab="tra-cuu">🔎 Tra cứu vé</button>
+    <button data-tab="bang-gia">💰 Bảng giá &amp; Nội quy</button>
+    <button data-tab="nhan-vien">🔐 Nhân viên</button>
+  </nav>
+
+  <main>
+    <!-- ========== TAB 1: ĐẶT PHÒNG ========== -->
+    <section id="view-dat-phong" class="view active">
+      <div class="card">
+        <h2>Đặt phòng tự động &amp; Cọc VietQR</h2>
+        <div class="type-cards" id="typeCards">
+          <button type="button" class="type-card selected" data-type="private">
+            <div class="tc-title"><span>Private Box (4 phòng)</span><span class="tc-dep">Cọc 30.000đ</span></div>
+            <div class="tc-desc">P1 – P4 • Phòng nệm riêng tư • Netflix, YouTube, máy lạnh • 1–3 khách</div>
+          </button>
+          <button type="button" class="type-card couple" data-type="couple">
+            <div class="tc-title"><span>Couple Cinema (2 phòng)</span><span class="tc-dep">Cọc 50.000đ</span></div>
+            <div class="tc-desc">C1 – C2 • Màn chiếu lớn • Netflix, máy lạnh • 2–4 khách</div>
+          </button>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label class="field" for="bDate">Ngày đặt</label>
+            <input type="date" id="bDate" />
+          </div>
+          <div>
+            <label class="field" for="bStart">Giờ bắt đầu</label>
+            <select id="bStart"></select>
+          </div>
+          <div>
+            <label class="field" for="bPeople">Số khách</label>
+            <select id="bPeople"></select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div>
+            <label class="field" for="bPackage">Gói dịch vụ</label>
+            <select id="bPackage">
+              <option value="combo">Gói Combo phòng + nước tặng (≤ 29k)</option>
+              <option value="hourly">Gói tính giờ lẻ (chưa gồm nước)</option>
+              <option value="sig_toi_no_bung">Combo Tối No Bụng — 199k (Private 2p, 4h T2–T6, 17–19h)</option>
+              <option value="sig_date_night">Combo Date Night Tối — 199k (Couple 2p, 4h T2–T6, 17–19h)</option>
+              <option value="sig_chill_doi">Combo Chill Đôi Private (2p + 1 nước + Combo Chiên)</option>
+              <option value="sig_nhom_cay">Combo Nhóm Cày Phim (Couple 4p + 2 nước + 2 Mì + Chiên)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field" for="bDuration">Thời lượng ngồi</label>
+            <select id="bDuration"></select>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div>
+            <label class="field" for="bRoom">Chọn phòng</label>
+            <select id="bRoom"></select>
+          </div>
+          <div>
+            <label class="field" for="bAddon">Gọi kèm đồ ăn (áp dụng gói Combo phòng)</label>
+            <select id="bAddon">
+              <option value="">Không gọi kèm (0đ)</option>
+              <option value="nham_nhi">Nhâm Nhi: 1 Combo Chiên Thập Cẩm (+45.000đ)</option>
+              <option value="snack_doi">Snack Đôi: 1 Gà Viên + Khoai Lắc Phô Mai (+55.000đ)</option>
+              <option value="doi_no_bung">Đôi No Bụng: 2 Mì Trộn tự chọn (+69.000đ)</option>
+              <option value="hoi_cay">Hội Bạn Cày Phim: 2 Mì Trộn + 1 Combo Chiên (+109.000đ)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="availBanner" class="notice notice-info">Đang kiểm tra lịch phòng trống...</div>
+
+        <div class="grid-2" style="margin-top:12px;">
+          <div>
+            <label class="field" for="bName">Tên khách đặt *</label>
+            <input type="text" id="bName" placeholder="VD: Minh Anh" maxlength="50" />
+          </div>
+          <div>
+            <label class="field" for="bPhone">Số điện thoại / Zalo *</label>
+            <input type="tel" id="bPhone" placeholder="VD: 0912345678" maxlength="15" />
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <label class="field" for="bNote">Ghi chú thêm (nước muốn chọn / vị mì / yêu cầu riêng)</label>
+          <input type="text" id="bNote" placeholder="VD: 1 Trà đào, 1 Mì Hàn Quốc ít cay..." maxlength="150" />
+        </div>
+
+        <div class="summary-box" id="priceSummary"></div>
+
+        <button type="button" class="btn btn-primary btn-block" id="btnSubmitBooking">
+          🔒 Giữ phòng &amp; Hiện mã QR cọc
+        </button>
+        <p style="font-size:12.5px; color:var(--muted); margin:8px 0 0; text-align:center;">
+          Hệ thống giữ phòng tối đa <strong>15 phút</strong> để bạn quét QR chuyển cọc. Hết 15 phút chưa báo chuyển khoản, lịch tự động mở lại cho khách khác.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== TAB 2: LỊCH PHÒNG ========== -->
+    <section id="view-lich" class="view">
+      <div class="card">
+        <h2>Sơ đồ lịch phòng trống</h2>
+        <div class="grid-2" style="align-items:end; margin-bottom:10px;">
+          <div>
+            <label class="field" for="schDate">Xem lịch ngày</label>
+            <input type="date" id="schDate" />
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnToday">Hôm nay</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnTomorrow">Ngày mai</button>
+            <button type="button" class="btn btn-amber btn-sm" id="btnRefreshSch">↻ Làm mới</button>
+          </div>
+        </div>
+
+        <div id="schDayType" class="notice notice-info" style="margin-bottom:8px;"></div>
+
+        <div class="legend">
+          <span><i style="background:#fff;"></i>Ô trắng = Trống (bấm để đặt)</span>
+          <span><i style="background:#FBE9C6;"></i>Giữ chỗ chờ cọc (15p)</span>
+          <span><i style="background:#DCEBFE;"></i>Chờ NV duyệt bill</span>
+          <span><i style="background:#8C2318;"></i>Đã cọc / Xác nhận</span>
+          <span><i style="background:#1F6E4A;"></i>Đang sử dụng</span>
+        </div>
+
+        <div class="timeline-wrap">
+          <div class="timeline-inner" id="timelineGrid"></div>
+        </div>
+
+        <p style="font-size:12.5px; color:var(--muted); margin:10px 0 0;">
+          💡 Chế độ khách chỉ hiển thị trạng thái và khung giờ (ẩn tên/SĐT khách khác để bảo mật). Bấm trực tiếp vào khoảng trống để nhảy sang form đặt đúng phòng và giờ đó.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== TAB 3: TRA CỨU VÉ ========== -->
+    <section id="view-tra-cuu" class="view">
+      <div class="card">
+        <h2>Tra cứu mã đặt phòng</h2>
+        <div class="grid-2" style="align-items:end;">
+          <div>
+            <label class="field" for="lookupInput">Nhập Mã vé (VD: CS7K2P) hoặc Số điện thoại</label>
+            <input type="text" id="lookupInput" placeholder="VD: CS7K2P hoặc 0912345678" />
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary btn-block" id="btnLookup">🔎 Tìm đơn đặt</button>
+          </div>
+        </div>
+        <div id="lookupResults" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- ========== TAB 4: BẢNG GIÁ & NỘI QUY ========== -->
+    <section id="view-bang-gia" class="view">
+      <div class="card">
+        <h2>Bảng giá phòng Box (Áp dụng từ 21/12/2026)</h2>
+        <p style="font-size:13.5px; color:var(--muted); margin-top:0;">
+          Thời lượng Combo: <strong>T2–T6: 4 tiếng</strong> • <strong>T7–CN &amp; Lễ (gồm Giáng Sinh 24–25/12): 3 tiếng</strong>. Mỗi nước tặng trị giá ≤ 29.000đ.
+        </p>
+        <div class="grid-2">
+          <div>
+            <h3>Private Box (P1–P4 • Cọc 30.000đ)</h3>
+            <table class="price-tbl">
+              <tr><th>Số người</th><th>T2–T6 (4h)</th><th>T7–CN &amp; Lễ (3h)</th></tr>
+              <tr><td>1 Người (tặng 1 nước)</td><td>89.000đ</td><td>99.000đ</td></tr>
+              <tr><td>2 Người (tặng 1 nước)</td><td>139.000đ</td><td>149.000đ</td></tr>
+              <tr><td>3 Người (tặng 2 nước)</td><td>189.000đ</td><td>199.000đ</td></tr>
+            </table>
+            <p style="font-size:12.5px; color:var(--muted);">Thêm giờ: 30.000đ/h (T2–T6) • 35.000đ/h (T7–CN &amp; Lễ)</p>
+          </div>
+          <div>
+            <h3>Couple Cinema (C1–C2 • Cọc 50.000đ)</h3>
+            <table class="price-tbl">
+              <tr><th>Số người</th><th>T2–T6 (4h)</th><th>T7–CN &amp; Lễ (3h)</th></tr>
+              <tr><td>2 Người (tặng 1 nước)</td><td>169.000đ</td><td>189.000đ</td></tr>
+              <tr><td>3 Người (tặng 2 nước)</td><td>219.000đ</td><td>239.000đ</td></tr>
+              <tr><td>4 Người (tặng 2 nước)</td><td>269.000đ</td><td>289.000đ</td></tr>
+            </table>
+            <p style="font-size:12.5px; color:var(--muted);">Thêm giờ: 40.000đ/h (T2–T6) • 45.000đ/h (T7–CN &amp; Lễ)</p>
+          </div>
+        </div>
+
+        <h3>Gói tính giờ lẻ (chưa bao gồm nước uống)</h3>
+        <table class="price-tbl">
+          <tr><th>Loại phòng</th><th>T2–T6</th><th>T7–CN &amp; Lễ</th><th>Phụ thu</th></tr>
+          <tr><td>Private Box (1–2p)</td><td>Giờ đầu 55.000đ • Tiếp 30.000đ/h</td><td>Giờ đầu 60.000đ • Tiếp 35.000đ/h</td><td>Người thứ 3: +30.000đ</td></tr>
+          <tr><td>Couple Cinema (2p)</td><td>Giờ đầu 70.000đ • Tiếp 40.000đ/h</td><td>Giờ đầu 80.000đ • Tiếp 45.000đ/h</td><td>Người thứ 3–4: +35.000đ/ng</td></tr>
+        </table>
+
+        <h3>Combo gọi kèm &amp; Trọn gói cày phim</h3>
+        <div class="grid-2">
+          <table class="price-tbl">
+            <tr><th>Gọi kèm (kèm Combo phòng)</th><th>Giá ưu đãi</th></tr>
+            <tr><td>Nhâm Nhi (Combo Chiên Thập Cẩm)</td><td><strong>+45.000đ</strong> (lẻ 50k)</td></tr>
+            <tr><td>Snack Đôi (Gà Viên + Khoai Phô Mai)</td><td><strong>+55.000đ</strong> (lẻ 60k)</td></tr>
+            <tr><td>Đôi No Bụng (2 Mì Trộn tự chọn)</td><td><strong>+69.000đ</strong> (lẻ 78k)</td></tr>
+            <tr><td>Hội Bạn Cày Phim (2 Mì + Combo Chiên)</td><td><strong>+109.000đ</strong> (lẻ 128k)</td></tr>
+          </table>
+          <table class="price-tbl">
+            <tr><th>Combo trọn gói chủ lực</th><th>Giá</th></tr>
+            <tr><td>Tối No Bụng (Private 2p, T2–T6, 17–19h)</td><td><strong>199.000đ</strong></td></tr>
+            <tr><td>Date Night Tối (Couple 2p, T2–T6, 17–19h)</td><td><strong>199.000đ</strong></td></tr>
+            <tr><td>Chill Đôi Private (2p + 1 nước + Chiên)</td><td><strong>179k</strong> (T2–T6) / <strong>189k</strong> (Cuối tuần)</td></tr>
+            <tr><td>Nhóm Cày Phim (Couple 4p + 2 nước + 2 Mì + Chiên)</td><td><strong>369k</strong> (T2–T6) / <strong>389k</strong> (Cuối tuần)</td></tr>
+          </table>
+        </div>
+        <p style="font-size:12.5px; color:var(--muted);">Topping đồ ăn: +7.000đ • Topping nước: +5.000đ • Ngồi từ 3 tiếng chọn Combo luôn lợi hơn giờ lẻ.</p>
+      </div>
+
+      <div class="card">
+        <h2>Nội quy phòng Box &amp; Wifi</h2>
+        <div class="notice notice-warn">
+          📶 <strong>Wifi:</strong> <code>cooperstation member</code> &nbsp;|&nbsp; <strong>Pass:</strong> <code>cooperstation</code> &nbsp;|&nbsp; 👟 Vui lòng <strong>để dép ở kệ dép bên ngoài</strong> trước khi vào phòng!
+        </div>
+        <ol style="padding-left:20px; margin:10px 0 0; line-height:1.8; font-size:14.5px;">
+          <li>Yêu nhau nhưng không vượt quá giới hạn bạn nhé!</li>
+          <li>Vui lòng giữ âm lượng vừa phải để không làm ảnh hưởng đến các box xung quanh.</li>
+          <li>Không hút thuốc, thuốc lá điện tử hoặc sử dụng chất cấm trong box / quán.</li>
+          <li>Không mang đồ ăn ngoài nặng mùi trong box.</li>
+          <li>Giữ gìn vệ sinh chung, vui lòng "giữ gìn" hoặc bỏ rác đúng nơi quy định.</li>
+          <li>Giữ gìn tài sản trong box. Nếu có hư hỏng do khách gây ra, vui lòng bồi thường theo quy định.</li>
+          <li>Vui lòng sử dụng đúng thời gian đã đặt.</li>
+          <li>Không vượt quá số lượng khách quy định.</li>
+          <li>Nếu cần hỗ trợ, vui lòng liên hệ nhân viên quán hoặc gọi <strong>0336000110</strong>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== TAB 5: NHÂN VIÊN ========== -->
+    <section id="view-nhan-vien" class="view">
+      <div class="card" id="staffLoginCard">
+        <h2>Đăng nhập Nhân viên / Chủ quán</h2>
+        <p style="font-size:13.5px; color:var(--muted); margin-top:0;">
+          Mã PIN mặc định: <code>2026</code> (hãy đổi trong mã nguồn trước khi gửi khách).
+        </p>
+        <div class="grid-2" style="align-items:end; max-width:420px;">
+          <div>
+            <label class="field" for="staffPin">Mã PIN</label>
+            <input type="password" id="staffPin" placeholder="Nhập PIN..." inputmode="numeric" />
+          </div>
+          <div>
+            <button type="button" class="btn btn-primary btn-block" id="btnStaffLogin">Mở bảng quản lý</button>
+          </div>
+        </div>
+        <div id="staffLoginErr" style="color:var(--red); font-size:13px; margin-top:8px;"></div>
+      </div>
+
+      <div id="staffPanel" style="display:none;">
+        <div class="notice notice-warn" id="localModeWarn" style="display:none;">
+          ⚠️ <strong>Chế độ thử nghiệm cục bộ (chưa gắn Firebase):</strong> Dữ liệu hiện chỉ lưu trên thiết bị này. Khi chạy thật cho nhiều khách đặt cùng lúc, hãy điền <code>FIREBASE_CONFIG</code> trong file <code>index.html</code>.
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+            <h2 style="margin:0;">Quản lý lịch &amp; Duyệt cọc</h2>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-amber btn-sm" id="btnWalkIn">+ Tạo đơn trực tiếp</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnExportJson">Tải backup JSON</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btnStaffLogout">Đăng xuất</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div>
+              <label class="field" for="stDate">Xem ngày</label>
+              <input type="date" id="stDate" />
+            </div>
+            <div>
+              <label class="field" for="stFilter">Lọc trạng thái</label>
+              <select id="stFilter">
+                <option value="all">Tất cả đơn trong ngày</option>
+                <option value="pending_verify">Chờ duyệt bill</option>
+                <option value="pending_payment">Chờ cọc (đang giữ 15p)</option>
+                <option value="confirmed">Đã cọc / Xác nhận</option>
+                <option value="checked_in">Đang sử dụng</option>
+                <option value="completed">Đã hoàn tất</option>
+                <option value="cancelled">Đã hủy / Hết hạn</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="staffKpis"></div>
+          <div id="staffList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div style="margin-bottom:6px;">
+      <span class="sync-dot" id="syncDot"></span><span id="syncLabel">Đang khởi tạo...</span>
+    </div>
+    <strong>COOPER STATION — STAY • CHILL • REPEAT</strong><br />
+    Đường Tân Việt Hòa, TP. Cao Lãnh (Gần ĐH Đồng Tháp) • Hotline/Zalo: <a href="tel:0336000110">0336000110</a>
+  </footer>
+  <div class="checker"></div>
+
+  <!-- ========== MODAL THANH TOÁN QR ========== -->
+  <div class="modal-bg" id="payModal">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close="payModal">✕</button>
+      <div id="payModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL ĐỔI PHÒNG / GIỜ (NHÂN VIÊN) ========== -->
+  <div class="modal-bg" id="moveModal">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close="moveModal">✕</button>
+      <h3 style="margin-top:0; color:var(--red);">Đổi phòng / Dời giờ</h3>
+      <div id="moveModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL WALK-IN (NHÂN VIÊN) ========== -->
+  <div class="modal-bg" id="walkInModal">
+    <div class="modal">
+      <button type="button" class="modal-close" data-close="walkInModal">✕</button>
+      <h3 style="margin-top:0; color:var(--red);">Tạo đơn trực tiếp (Walk-in / Zalo)</h3>
+      <div id="walkInBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       CẤU HÌNH QUÁN COOPER STATION — CHỈ CẦN CHỈNH Ở ĐÂY KHI CẦN
+       ===================================================================== */
+    const CONFIG = {
+      OPEN_HOUR: 8,            // Đổi thành 9 nếu quán mở cửa 09:00
+      CLOSE_HOUR: 23,
+      BUFFER_MIN: 0,           // Đổi thành 15 nếu muốn cách 15 phút dọn phòng giữa 2 lượt
+      HOLD_MINUTES: 15,        // Thời gian giữ phòng chờ chuyển cọc
+      STAFF_PIN: "2026",       // Đổi mã PIN nhân viên trước khi chạy chính thức
+      HOTLINE: "0336000110",
+      BANK_BIN: "970415",      // VietinBank
+      BANK_NAME: "VietinBank",
+      BANK_BRANCH: "CN Gia Dinh - PGD Phan Dang Luu",
+      BANK_ACC: "108875438253",
+      BANK_HOLDER: "NGUYEN NHUT PHAM",
+      HOLIDAYS_MMDD: ["12-24", "12-25", "01-01", "04-30", "05-01", "09-02"],
+    };
+
+    /* Dán cấu hình Firebase Project của quán vào đây để đồng bộ real-time nhiều điện thoại.
+       Để trống nếu muốn chạy thử trước bằng bộ nhớ trình duyệt (localStorage). */
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: "",
+    };
+
+    const ROOMS = [
+      { id: "P1", name: "Private 01", type: "private", maxPeople: 3, deposit: 30000 },
+      { id: "P2", name: "Private 02", type: "private", maxPeople: 3, deposit: 30000 },
+      { id: "P3", name: "Private 03", type: "private", maxPeople: 3, deposit: 30000 },
+      { id: "P4", name: "Private 04", type: "private", maxPeople: 3, deposit: 30000 },
+      { id: "C1", name: "Couple 01", type: "couple", maxPeople: 4, deposit: 50000 },
+      { id: "C2", name: "Couple 02", type: "couple", maxPeople: 4, deposit: 50000 },
+    ];
+
+    const ADDONS = {
+      "": { label: "Không gọi kèm", price: 0 },
+      nham_nhi: { label: "Nhâm Nhi (Combo Chiên)", price: 45000 },
+      snack_doi: { label: "Snack Đôi (Gà Viên + Khoai)", price: 55000 },
+      doi_no_bung: { label: "Đôi No Bụng (2 Mì Trộn)", price: 69000 },
+      hoi_cay: { label: "Hội Bạn Cày Phim (2 Mì + Chiên)", price: 109000 },
+    };
+
+    const STATUS_META = {
+      pending_payment: { label: "Chờ cọc (15p)", cls: "pill-hold" },
+      pending_verify: { label: "Chờ duyệt bill", cls: "pill-verify" },
+      confirmed: { label: "Đã cọc / Xác nhận", cls: "pill-confirmed" },
+      checked_in: { label: "Đang sử dụng", cls: "pill-in" },
+      completed: { label: "Hoàn tất", cls: "pill-cancel" },
+      cancelled: { label: "Đã hủy", cls: "pill-cancel" },
+      expired: { label: "Hết hạn giữ chỗ", cls: "pill-cancel" },
+    };
+
+    /* ================= TIỆN ÍCH NGÀY GIỜ & ĐỊNH DẠNG ================= */
+    const LS_KEY = "cooper_station_schedules_v1";
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const vnd = (n) => Number(n || 0).toLocaleString("vi-VN") + "đ";
+    const roomById = (id) => ROOMS.find((r) => r.id === id);
+
+    function localDateStr(d = new Date()) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+    function addDays(dateStr, days) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return localDateStr(new Date(y, m - 1, d + days));
+    }
+    function isWeekendOrHoliday(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const dow = new Date(y, m - 1, d).getDay();
+      const mmdd = `${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      return dow === 0 || dow === 6 || CONFIG.HOLIDAYS_MMDD.includes(mmdd);
+    }
+    function fmtDateVN(dateStr) {
+      const [y, m, d] = dateStr.split("-");
+      return `${d}/${m}/${y}`;
+    }
+    function minToTime(min) {
+      const h = Math.floor(min / 60);
+      const m = min % 60;
+      return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+    }
+    function genCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let out = "CS";
+      for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      return out;
+    }
+    function effectiveStatus(b, now = Date.now()) {
+      if (b.status === "pending_payment" && b.expiresAt && now > b.expiresAt) return "expired";
+      return b.status;
+    }
+    function blocksSlot(b, now = Date.now()) {
+      const st = effectiveStatus(b, now);
+      return st === "pending_payment" || st === "pending_verify" || st === "confirmed" || st === "checked_in";
+    }
+    function overlaps(s1, e1, s2, e2) {
+      return s1 < e2 + CONFIG.BUFFER_MIN && e1 + CONFIG.BUFFER_MIN > s2;
+    }
+    function qrUrl(amount, memo) {
+      return `https://img.vietqr.io/image/${CONFIG.BANK_BIN}-${CONFIG.BANK_ACC}-compact2.png?amount=${amount}&addInfo=${encodeURIComponent(memo)}&accountName=${encodeURIComponent(CONFIG.BANK_HOLDER)}`;
+    }
+    function copyText(txt, btn) {
+      navigator.clipboard?.writeText(txt).then(() => {
+        if (!btn) return;
+        const old = btn.textContent;
+        btn.textContent = "Đã chép!";
+        setTimeout(() => (btn.textContent = old), 1400);
+      }).catch(() => alert("Không tự chép được, bạn giữ tay để copy: " + txt));
+    }
+
+    /* ================= TÍNH GIÁ CHUẨN COOPER STATION ================= */
+    function calcBookingPrice({ roomType, pkg, people, durationH, dateStr, startMin, addonId }) {
+      const wknd = isWeekendOrHoliday(dateStr);
+      const deposit = roomType === "couple" ? 50000 : 30000;
+      let total = 0;
+      let label = "";
+      let warning = "";
+      let forcedType = null;
+      let forcedPeople = null;
+      let forcedDur = null;
+
+      if (pkg === "sig_toi_no_bung") {
+        forcedType = "private"; forcedPeople = 2; forcedDur = 4;
+        if (wknd) warning = "Combo Tối No Bụng chỉ áp dụng T2–T6 (không áp dụng T7–CN & Lễ).";
+        else if (startMin < 17 * 60 || startMin > 19 * 60) warning = "Combo Tối No Bụng yêu cầu check-in khung 17:00–19:00.";
+        total = 199000; label = "Combo Tối No Bụng (Private 2p • 4h • 1 nước + 2 Mì)";
+      } else if (pkg === "sig_date_night") {
+        forcedType = "couple"; forcedPeople = 2; forcedDur = 4;
+        if (wknd) warning = "Combo Date Night Tối chỉ áp dụng T2–T6 (không áp dụng T7–CN & Lễ).";
+        else if (startMin < 17 * 60 || startMin > 19 * 60) warning = "Combo Date Night Tối yêu cầu check-in khung 17:00–19:00.";
+        total = 199000; label = "Combo Date Night Tối (Couple 2p • 4h • 1 nước + Chiên)";
+      } else if (pkg === "sig_chill_doi") {
+        forcedType = "private"; forcedPeople = 2; forcedDur = wknd ? 3 : 4;
+        total = wknd ? 189000 : 179000;
+        label = `Combo Chill Đôi Private (2p • ${forcedDur}h • 1 nước + Chiên)`;
+      } else if (pkg === "sig_nhom_cay") {
+        forcedType = "couple"; forcedPeople = 4; forcedDur = wknd ? 3 : 4;
+        total = wknd ? 389000 : 369000;
+        label = `Combo Nhóm Cày Phim (Couple 4p • ${forcedDur}h • 2 nước + 2 Mì + Chiên)`;
+      } else if (pkg === "hourly") {
+        if (roomType === "private") {
+          const first = wknd ? 60000 : 55000;
+          const next = wknd ? 35000 : 30000;
+          const extraP = people > 2 ? (people - 2) * 30000 : 0;
+          total = first + Math.max(0, durationH - 1) * next + extraP;
+          label = `Giờ lẻ Private (${durationH}h • ${people}p)`;
+        } else {
+          const first = wknd ? 80000 : 70000;
+          const next = wknd ? 45000 : 40000;
+          const extraP = people > 2 ? (people - 2) * 35000 : 0;
+          total = first + Math.max(0, durationH - 1) * next + extraP;
+          label = `Giờ lẻ Couple (${durationH}h • ${people}p)`;
+        }
+      } else {
+        // combo phòng
+        const baseDur = wknd ? 3 : 4;
+        if (roomType === "private") {
+          const tbl = wknd ? { 1: 99000, 2: 149000, 3: 199000 } : { 1: 89000, 2: 139000, 3: 189000 };
+          const extraHrRate = wknd ? 35000 : 30000;
+          const extraH = Math.max(0, durationH - baseDur);
+          total = (tbl[people] || tbl[2]) + extraH * extraHrRate;
+          label = `Combo Private (${people}p • ${durationH}h)`;
+        } else {
+          const tbl = wknd ? { 2: 189000, 3: 239000, 4: 289000 } : { 2: 169000, 3: 219000, 4: 269000 };
+          const extraHrRate = wknd ? 45000 : 40000;
+          const extraH = Math.max(0, durationH - baseDur);
+          total = (tbl[people] || tbl[2]) + extraH * extraHrRate;
+          label = `Combo Couple (${people}p • ${durationH}h)`;
+        }
+      }
+
+      const addonAllowed = pkg === "combo";
+      const addon = addonAllowed && ADDONS[addonId] ? ADDONS[addonId] : ADDONS[""];
+      const finalTotal = total + addon.price;
+      if (startMin + durationH * 60 > CONFIG.CLOSE_HOUR * 60) {
+        warning = `Quán đóng cửa lúc ${CONFIG.CLOSE_HOUR}:00. Vui lòng chọn giờ sớm hơn hoặc giảm thời lượng.`;
+      }
+      return {
+        total: finalTotal,
+        roomPrice: total,
+        addonPrice: addon.price,
+        addonLabel: addon.price ? addon.label : "",
+        deposit,
+        remaining: Math.max(0, finalTotal - deposit),
+        label,
+        wknd,
+        warning,
+        forcedType,
+        forcedPeople,
+        forcedDur,
+      };
+    }
+
+    /* ================= TẦNG DỮ LIỆU (FIREBASE / LOCALSTORAGE) ================= */
+    let db = null;
+    let useFirebase = false;
+    const dayCache = {};
+    let currentUnsub = null;
+    let currentSubDate = "";
+
+    function setSyncStatus(live, text) {
+      const dot = document.getElementById("syncDot");
+      dot.className = "sync-dot" + (live ? " live" : "");
+      document.getElementById("syncLabel").textContent = text;
+    }
+
+    function loadScript(src) {
+      return new Promise((res, rej) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.onload = res;
+        s.onerror = rej;
+        document.head.appendChild(s);
+      });
+    }
+
+    function readAllLocal() {
+      try { return JSON.parse(localStorage.getItem(LS_KEY) || "{}"); } catch { return {}; }
+    }
+    function writeAllLocal(data) {
+      localStorage.setItem(LS_KEY, JSON.stringify(data));
+    }
+
+    async function initStorage() {
+      if (FIREBASE_CONFIG && FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId) {
+        try {
+          await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
+          await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js");
+          if (!firebase.apps.length) firebase.initializeApp(FIREBASE_CONFIG);
+          db = firebase.firestore();
+          useFirebase = true;
+          setSyncStatus(true, "Đã kết nối Firebase Firestore (đồng bộ real-time)");
+          return;
+        } catch (err) {
+          console.error(err);
+          setSyncStatus(false, "Lỗi kết nối Firebase — đang chạy chế độ cục bộ");
+        }
+      }
+      useFirebase = false;
+      setSyncStatus(false, "Chế độ cục bộ (chưa gắn Firebase — chỉ lưu trên máy này)");
+      document.getElementById("localModeWarn").style.display = "block";
+    }
+
+    function getDayBookings(dateStr) {
+      if (useFirebase) {
+        return Object.values((dayCache[dateStr] && dayCache[dateStr].bookings) || {});
+      }
+      const all = readAllLocal();
+      return Object.values((all[dateStr] && all[dateStr].bookings) || {});
+    }
+
+    async function fetchDay(dateStr) {
+      if (useFirebase) {
+        const snap = await db.collection("schedules").doc(dateStr).get();
+        dayCache[dateStr] = snap.exists ? snap.data() : { bookings: {} };
+        return Object.values(dayCache[dateStr].bookings || {});
+      }
+      return getDayBookings(dateStr);
+    }
+
+    function subscribeDay(dateStr, onChange) {
+      if (useFirebase) {
+        if (currentSubDate === dateStr && currentUnsub) {
+          onChange(getDayBookings(dateStr));
+          return;
+        }
+        if (currentUnsub) currentUnsub();
+        currentSubDate = dateStr;
+        currentUnsub = db.collection("schedules").doc(dateStr).onSnapshot(
+          (snap) => {
+            dayCache[dateStr] = snap.exists ? snap.data() : { bookings: {} };
+            onChange(getDayBookings(dateStr));
+          },
+          (err) => console.error("Snapshot err", err)
+        );
+      } else {
+        onChange(getDayBookings(dateStr));
+      }
+    }
+
+    function findFreeRooms(dateStr, roomType, startMin, endMin, excludeCode = null) {
+      const bookings = getDayBookings(dateStr);
+      const now = Date.now();
+      return ROOMS.filter((r) => {
+        if (roomType && r.type !== roomType) return false;
+        return !bookings.some(
+          (b) => b.code !== excludeCode && b.roomId === r.id && blocksSlot(b, now) && overlaps(startMin, endMin, b.startMin, b.endMin)
+        );
+      });
+    }
+
+    /* Giao dịch chống trùng lịch tuyệt đối */
+    async function createBookingAtomic(payload) {
+      const now = Date.now();
+      const applyLogic = (existingMap) => {
+        const list = Object.values(existingMap);
+        let chosenRoom = payload.roomId;
+        if (chosenRoom === "AUTO") {
+          const free = ROOMS.find(
+            (r) =>
+              r.type === payload.roomType &&
+              !list.some((b) => b.roomId === r.id && blocksSlot(b, now) && overlaps(payload.startMin, payload.endMin, b.startMin, b.endMin))
+          );
+          if (!free) throw new Error("Khung giờ này đã hết phòng trống. Vui lòng chọn giờ hoặc ngày khác!");
+          chosenRoom = free.id;
+        } else {
+          const conflict = list.find(
+            (b) => b.roomId === chosenRoom && blocksSlot(b, now) && overlaps(payload.startMin, payload.endMin, b.startMin, b.endMin)
+          );
+          if (conflict) {
+            throw new Error(`Phòng ${chosenRoom} đã bị giữ/đặt từ ${minToTime(conflict.startMin)}–${minToTime(conflict.endMin)}. Vui lòng chọn phòng hoặc giờ khác!`);
+          }
+        }
+        let code = genCode();
+        while (existingMap[code]) code = genCode();
+        const booking = {
+          ...payload,
+          code,
+          roomId: chosenRoom,
+          createdAt: now,
+          expiresAt: payload.status === "pending_payment" ? now + CONFIG.HOLD_MINUTES * 60 * 1000 : null,
+        };
+        existingMap[code] = booking;
+        return booking;
+      };
+
+      if (useFirebase) {
+        const ref = db.collection("schedules").doc(payload.date);
+        const booking = await db.runTransaction(async (tx) => {
+          const snap = await tx.get(ref);
+          const data = snap.exists ? snap.data() : { bookings: {} };
+          const map = { ...(data.bookings || {}) };
+          const created = applyLogic(map);
+          tx.set(ref, { bookings: map, updatedAt: now }, { merge: true });
+          tx.set(db.collection("lookup").doc(created.code), {
+            code: created.code,
+            date: created.date,
+            phone: created.phone,
+            createdAt: now,
+          });
+          return created;
+        });
+        return booking;
+      } else {
+        const all = readAllLocal();
+        const map = { ...((all[payload.date] && all[payload.date].bookings) || {}) };
+        const created = applyLogic(map);
+        all[payload.date] = { bookings: map };
+        writeAllLocal(all);
+        return created;
+      }
+    }
+
+    async function mutateBookingAtomic(dateStr, code, mutator) {
+      const now = Date.now();
+      if (useFirebase) {
+        const ref = db.collection("schedules").doc(dateStr);
+        return await db.runTransaction(async (tx) => {
+          const snap = await tx.get(ref);
+          if (!snap.exists) throw new Error("Không tìm thấy dữ liệu ngày " + dateStr);
+          const map = { ...(snap.data().bookings || {}) };
+          if (!map[code]) throw new Error("Không tìm thấy mã đơn " + code);
+          const next = mutator({ ...map[code] }, map, now);
+          map[code] = next;
+          tx.set(ref, { bookings: map, updatedAt: now }, { merge: true });
+          return next;
+        });
+      } else {
+        const all = readAllLocal();
+        const map = { ...((all[dateStr] && all[dateStr].bookings) || {}) };
+        if (!map[code]) throw new Error("Không tìm thấy mã đơn " + code);
+        const next = mutator({ ...map[code] }, map, now);
+        map[code] = next;
+        all[dateStr] = { bookings: map };
+        writeAllLocal(all);
+        return next;
+      }
+    }
+
+    async function lookupBookings(rawQuery) {
+      const q = rawQuery.trim().toUpperCase();
+      const digits = q.replace(/\D/g, "");
+      if (!q) return [];
+      const results = [];
+      if (useFirebase) {
+        if (q.startsWith("CS")) {
+          const snap = await db.collection("lookup").doc(q).get();
+          if (snap.exists) {
+            const d = snap.data().date;
+            const list = await fetchDay(d);
+            const found = list.find((b) => b.code === q);
+            if (found) results.push(found);
+          }
+        } else if (digits.length >= 9) {
+          const qs = await db.collection("lookup").where("phone", "==", digits).get();
+          const dates = [...new Set(qs.docs.map((doc) => doc.data().date))];
+          for (const d of dates) {
+            const list = await fetchDay(d);
+            list.filter((b) => b.phone === digits).forEach((b) => results.push(b));
+          }
+        }
+      } else {
+        const all = readAllLocal();
+        Object.values(all).forEach((day) => {
+          Object.values(day.bookings || {}).forEach((b) => {
+            if (b.code === q || (digits.length >= 9 && b.phone === digits)) results.push(b);
+          });
+        });
+      }
+      return results.sort((a, b) => b.createdAt - a.createdAt);
+    }
+
+    /* ================= KHỞI TẠO UI & ĐỊNH TUYẾN ================= */
+    let selectedType = "private";
+    let staffAuthed = false;
+    let countdownTimer = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function switchTab(tab) {
+      document.querySelectorAll("nav.tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + tab));
+      history.replaceState(null, "", "#" + tab);
+      if (tab === "lich") renderSchedule();
+      if (tab === "nhan-vien" && staffAuthed) renderStaff();
+    }
+
+    function populateStartOptions(selectEl) {
+      selectEl.innerHTML = "";
+      for (let m = CONFIG.OPEN_HOUR * 60; m <= (CONFIG.CLOSE_HOUR - 1) * 60; m += 30) {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = minToTime(m);
+        selectEl.appendChild(opt);
+      }
+      const now = new Date();
+      const nextSlot = Math.ceil((now.getHours() * 60 + now.getMinutes() + 15) / 30) * 30;
+      const clamped = Math.max(CONFIG.OPEN_HOUR * 60, Math.min((CONFIG.CLOSE_HOUR - 3) * 60, nextSlot));
+      selectEl.value = clamped;
+    }
+
+    function populatePeopleOptions() {
+      const sel = $("bPeople");
+      const old = Number(sel.value) || 2;
+      sel.innerHTML = "";
+      const minP = selectedType === "couple" ? 2 : 1;
+      const maxP = selectedType === "couple" ? 4 : 3;
+      for (let p = minP; p <= maxP; p++) {
+        const opt = document.createElement("option");
+        opt.value = p;
+        opt.textContent = `${p} người`;
+        sel.appendChild(opt);
+      }
+      sel.value = old >= minP && old <= maxP ? old : 2;
+    }
+
+    function populateDurationOptions() {
+      const sel = $("bDuration");
+      const pkg = $("bPackage").value;
+      const wknd = isWeekendOrHoliday($("bDate").value);
+      const old = Number(sel.value) || (wknd ? 3 : 4);
+      sel.innerHTML = "";
+      if (pkg === "sig_toi_no_bung" || pkg === "sig_date_night") {
+        sel.innerHTML = `<option value="4">4 tiếng (cố định)</option>`;
+        sel.disabled = true;
+      } else if (pkg === "sig_chill_doi" || pkg === "sig_nhom_cay") {
+        const h = wknd ? 3 : 4;
+        sel.innerHTML = `<option value="${h}">${h} tiếng (cố định)</option>`;
+        sel.disabled = true;
+      } else {
+        sel.disabled = false;
+        const minH = pkg === "combo" ? (wknd ? 3 : 4) : 1;
+        for (let h = minH; h <= 8; h++) {
+          const opt = document.createElement("option");
+          opt.value = h;
+          opt.textContent = `${h} tiếng`;
+          sel.appendChild(opt);
+        }
+        sel.value = old >= minH ? old : minH;
+      }
+    }
+
+    function populateRoomOptions() {
+      const sel = $("bRoom");
+      const old = sel.value || "AUTO";
+      sel.innerHTML = `<option value="AUTO">✨ Tự động xếp phòng trống</option>`;
+      ROOMS.filter((r) => r.type === selectedType).forEach((r) => {
+        const opt = document.createElement("option");
+        opt.value = r.id;
+        opt.textContent = `${r.name} (tối đa ${r.maxPeople} người)`;
+        sel.appendChild(opt);
+      });
+      sel.value = [...sel.options].some((o) => o.value === old) ? old : "AUTO";
+    }
+
+    function applyTypeUI(type) {
+      selectedType = type;
+      document.querySelectorAll(".type-card").forEach((c) => c.classList.toggle("selected", c.dataset.type === type));
+      populatePeopleOptions();
+      populateRoomOptions();
+      updateBookingPreview();
+    }
+
+    function updateBookingPreview() {
+      const pkg = $("bPackage").value;
+      const dateStr = $("bDate").value;
+      if (!dateStr) return;
+
+      // Ép loại phòng/số người hợp lệ với combo trọn gói chủ lực
+      if (pkg === "sig_toi_no_bung" || pkg === "sig_chill_doi") {
+        if (selectedType !== "private") { selectedType = "private"; document.querySelectorAll(".type-card").forEach((c) => c.classList.toggle("selected", c.dataset.type === "private")); populatePeopleOptions(); populateRoomOptions(); }
+        $("bPeople").value = 2; $("bPeople").disabled = true;
+      } else if (pkg === "sig_date_night") {
+        if (selectedType !== "couple") { selectedType = "couple"; document.querySelectorAll(".type-card").forEach((c) => c.classList.toggle("selected", c.dataset.type === "couple")); populatePeopleOptions(); populateRoomOptions(); }
+        $("bPeople").value = 2; $("bPeople").disabled = true;
+      } else if (pkg === "sig_nhom_cay") {
+        if (selectedType !== "couple") { selectedType = "couple"; document.querySelectorAll(".type-card").forEach((c) => c.classList.toggle("selected", c.dataset.type === "couple")); populatePeopleOptions(); populateRoomOptions(); }
+        $("bPeople").value = 4; $("bPeople").disabled = true;
+      } else {
+        $("bPeople").disabled = false;
+      }
+
+      $("bAddon").disabled = pkg !== "combo";
+      if (pkg !== "combo") $("bAddon").value = "";
+
+      populateDurationOptions();
+
+      const startMin = Number($("bStart").value);
+      const durationH = Number($("bDuration").value);
+      const endMin = startMin + durationH * 60;
+      const people = Number($("bPeople").value);
+      const addonId = $("bAddon").value;
+
+      const calc = calcBookingPrice({ roomType: selectedType, pkg, people, durationH, dateStr, startMin, addonId });
+      $("priceSummary").innerHTML = `
+        <div class="sum-row"><span>Ngày / Bảng giá</span><strong>${fmtDateVN(dateStr)} (${calc.wknd ? "T7–CN & Lễ" : "T2–T6"})</strong></div>
+        <div class="sum-row"><span>Khung giờ</span><strong>${minToTime(startMin)} → ${minToTime(Math.min(endMin, CONFIG.CLOSE_HOUR * 60))} (${durationH}h)</strong></div>
+        <div class="sum-row"><span>${esc(calc.label)}</span><strong>${vnd(calc.roomPrice)}</strong></div>
+        ${calc.addonPrice ? `<div class="sum-row"><span>Đồ ăn kèm: ${esc(calc.addonLabel)}</span><strong>+${vnd(calc.addonPrice)}</strong></div>` : ""}
+        <div class="sum-row total"><span>Tổng tạm tính</span><span>${vnd(calc.total)}</span></div>
+        <div class="sum-row"><span>Cần chuyển cọc giữ phòng (${selectedType === "couple" ? "Couple" : "Private"})</span><strong style="color:var(--red);">${vnd(calc.deposit)}</strong></div>
+        <div class="sum-row"><span>Còn thanh toán tại quán</span><strong>${vnd(calc.remaining)}</strong></div>
+      `;
+
+      // Kiểm tra lịch trống trực tiếp
+      const banner = $("availBanner");
+      const btn = $("btnSubmitBooking");
+      if (dateStr < localDateStr()) {
+        banner.className = "notice notice-err";
+        banner.textContent = "Không thể đặt ngày trong quá khứ.";
+        btn.disabled = true;
+        return;
+      }
+      if (calc.warning) {
+        banner.className = "notice notice-err";
+        banner.textContent = "⚠️ " + calc.warning;
+        btn.disabled = true;
+        return;
+      }
+      const chosenRoom = $("bRoom").value;
+      const free = findFreeRooms(dateStr, selectedType, startMin, endMin);
+      if (chosenRoom === "AUTO") {
+        if (free.length) {
+          banner.className = "notice notice-ok";
+          banner.textContent = `✅ Còn ${free.length} phòng trống khung ${minToTime(startMin)}–${minToTime(endMin)}: ${free.map((r) => r.name).join(", ")}`;
+          btn.disabled = false;
+        } else {
+          banner.className = "notice notice-err";
+          banner.textContent = `❌ Khung ${minToTime(startMin)}–${minToTime(endMin)} đã kín phòng ${selectedType === "couple" ? "Couple" : "Private"}. Xem tab Lịch phòng trống để chọn giờ khác nhé!`;
+          btn.disabled = true;
+        }
+      } else {
+        const isFree = free.some((r) => r.id === chosenRoom);
+        if (isFree) {
+          banner.className = "notice notice-ok";
+          banner.textContent = `✅ ${roomById(chosenRoom).name} đang trống khung ${minToTime(startMin)}–${minToTime(endMin)}.`;
+          btn.disabled = false;
+        } else {
+          banner.className = "notice notice-err";
+          banner.textContent = `❌ ${roomById(chosenRoom).name} đã trùng lịch khung ${minToTime(startMin)}–${minToTime(endMin)}. Chọn phòng khác hoặc để "Tự động xếp phòng trống".`;
+          btn.disabled = true;
+        }
+      }
+    }
+
+    async function handleBookingSubmit() {
+      const name = $("bName").value.trim();
+      const phone = $("bPhone").value.replace(/\D/g, "");
+      if (name.length < 2) return alert("Vui lòng nhập tên khách đặt.");
+      if (!/^0\d{8,10}$/.test(phone)) return alert("Vui lòng nhập đúng số điện thoại (bắt đầu bằng 0).");
+
+      const date = $("bDate").value;
+      const startMin = Number($("bStart").value);
+      const durationH = Number($("bDuration").value);
+      const endMin = startMin + durationH * 60;
+      const people = Number($("bPeople").value);
+      const pkg = $("bPackage").value;
+      const addonId = $("bAddon").value;
+      const calc = calcBookingPrice({ roomType: selectedType, pkg, people, durationH, dateStr: date, startMin, addonId });
+      if (calc.warning) return alert(calc.warning);
+
+      const btn = $("btnSubmitBooking");
+      btn.disabled = true;
+      btn.textContent = "Đang khóa lịch...";
+      try {
+        const booking = await createBookingAtomic({
+          date,
+          roomId: $("bRoom").value,
+          roomType: selectedType,
+          startMin,
+          endMin,
+          durationH,
+          people,
+          pkg,
+          pkgLabel: calc.label,
+          addonLabel: calc.addonLabel,
+          totalPrice: calc.total,
+          deposit: calc.deposit,
+          remaining: calc.remaining,
+          name,
+          phone,
+          note: $("bNote").value.trim(),
+          status: "pending_payment",
+          source: "web",
+        });
+        openPayModal(booking);
+        if (useFirebase) await fetchDay(date);
+        updateBookingPreview();
+      } catch (err) {
+        alert(err.message || "Không thể đặt phòng, vui lòng thử lại.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "🔒 Giữ phòng & Hiện mã QR cọc";
+      }
+    }
+
+    function openPayModal(b) {
+      const memo = `${b.code} ${b.phone}`;
+      const room = roomById(b.roomId);
+      const zaloMsg = `[COOPER STATION - ĐẶT PHÒNG]\nMã vé: ${b.code}\nPhòng: ${room ? room.name : b.roomId}\nNgày: ${fmtDateVN(b.date)} (${minToTime(b.startMin)}–${minToTime(b.endMin)})\nKhách: ${b.name} (${b.phone}) - ${b.people} người\nGói: ${b.pkgLabel}${b.addonLabel ? " + " + b.addonLabel : ""}\nTổng: ${vnd(b.totalPrice)} | Đã CK cọc: ${vnd(b.deposit)}\nEm gửi bill cọc để quán duyệt giữ phòng ạ!`;
+      const st = effectiveStatus(b);
+      const meta = STATUS_META[st] || STATUS_META.pending_payment;
+
+      $("payModalBody").innerHTML = `
+        <h3 style="margin:0 0 6px; color:var(--red);">Vé giữ chỗ #${esc(b.code)} <span class="pill ${meta.cls}">${meta.label}</span></h3>
+        <p style="font-size:13.5px; margin:0 0 8px;">
+          <strong>${esc(room ? room.name : b.roomId)}</strong> • ${fmtDateVN(b.date)} • <strong>${minToTime(b.startMin)}–${minToTime(b.endMin)}</strong><br />
+          ${esc(b.name)} (${esc(b.phone)}) • ${b.people} người • Tổng: <strong>${vnd(b.totalPrice)}</strong>
+        </p>
+        ${st === "pending_payment" ? `<div class="notice notice-warn" id="holdCountdown" data-exp="${b.expiresAt || 0}">⏳ Thời gian giữ chỗ còn lại: đang tính...</div>` : ""}
+        <div class="qr-box">
+          <img src="${qrUrl(b.deposit, memo)}" alt="Mã VietQR chuyển cọc ${vnd(b.deposit)}" />
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">${CONFIG.BANK_NAME} • ${CONFIG.BANK_BRANCH}</div>
+        </div>
+        <div class="copy-line"><span>Số TK: <strong>${CONFIG.BANK_ACC}</strong> (${CONFIG.BANK_HOLDER})</span><button type="button" class="btn btn-outline btn-sm" onclick="copyText('${CONFIG.BANK_ACC}', this)">Chép</button></div>
+        <div class="copy-line"><span>Số tiền cọc: <strong style="color:var(--red);">${vnd(b.deposit)}</strong></span><button type="button" class="btn btn-outline btn-sm" onclick="copyText('${b.deposit}', this)">Chép</button></div>
+        <div class="copy-line"><span>Nội dung CK: <strong>${esc(memo)}</strong></span><button type="button" class="btn btn-outline btn-sm" onclick="copyText('${esc(memo)}', this)">Chép</button></div>
+        <div style="display:grid; gap:8px; margin-top:12px;">
+          ${st === "pending_payment" ? `<button type="button" class="btn btn-green btn-block" id="btnConfirmSent">✅ Tôi đã chuyển khoản cọc</button>` : ""}
+          <button type="button" class="btn btn-amber btn-block" id="btnCopyZalo">📋 Sao chép bill gửi Zalo ${CONFIG.HOTLINE}</button>
+          <a class="btn btn-outline btn-block" href="https://zalo.me/${CONFIG.HOTLINE}" target="_blank" rel="noopener">💬 Mở Zalo quán (${CONFIG.HOTLINE})</a>
+        </div>
+      `;
+      $("payModal").classList.add("open");
+
+      $("btnCopyZalo").onclick = () => copyText(zaloMsg, $("btnCopyZalo"));
+      const btnSent = $("btnConfirmSent");
+      if (btnSent) {
+        btnSent.onclick = async () => {
+          btnSent.disabled = true;
+          try {
+            const updated = await mutateBookingAtomic(b.date, b.code, (item) => {
+              item.status = "pending_verify";
+              item.markedPaidAt = Date.now();
+              return item;
+            });
+            openPayModal(updated);
+            if ($("view-lich").classList.contains("active")) renderSchedule();
+          } catch (e) {
+            alert(e.message);
+            btnSent.disabled = false;
+          }
+        };
+      }
+      startCountdown();
+    }
+
+    function startCountdown() {
+      if (countdownTimer) clearInterval(countdownTimer);
+      const tick = () => {
+        const el = $("holdCountdown");
+        if (!el) return;
+        const left = Number(el.dataset.exp) - Date.now();
+        if (left <= 0) {
+          el.className = "notice notice-err";
+          el.textContent = "⌛ Đã hết 15 phút giữ chỗ. Vui lòng đặt lại hoặc liên hệ Zalo quán nếu bạn đã chuyển khoản.";
+          clearInterval(countdownTimer);
+          return;
+        }
+        const mm = String(Math.floor(left / 60000)).padStart(2, "0");
+        const ss = String(Math.floor((left % 60000) / 1000)).padStart(2, "0");
+        el.textContent = `⏳ Thời gian giữ chỗ còn lại: ${mm}:${ss} — Vui lòng chuyển khoản và bấm "Tôi đã chuyển khoản cọc".`;
+      };
+      tick();
+      countdownTimer = setInterval(tick, 1000);
+    }
+
+    /* ================= SƠ ĐỒ LỊCH PHÒNG GANTT ================= */
+    function renderSchedule() {
+      const dateStr = $("schDate").value;
+      if (!dateStr) return;
+      const wknd = isWeekendOrHoliday(dateStr);
+      $("schDayType").textContent = `📅 Lịch ngày ${fmtDateVN(dateStr)} — Áp dụng bảng giá ${wknd ? "T7–CN & Lễ (Combo 3 tiếng)" : "T2–T6 (Combo 4 tiếng)"}.`;
+
+      subscribeDay(dateStr, (bookings) => {
+        const hours = CONFIG.CLOSE_HOUR - CONFIG.OPEN_HOUR;
+        const openMin = CONFIG.OPEN_HOUR * 60;
+        const totalMin = hours * 60;
+        const now = Date.now();
+
+        let html = `<div class="tl-head"><div class="tl-label">Phòng</div><div class="tl-hours">`;
+        for (let h = CONFIG.OPEN_HOUR; h < CONFIG.CLOSE_HOUR; h++) html += `<span>${h}h</span>`;
+        html += `</div></div>`;
+
+        ROOMS.forEach((r) => {
+          const active = bookings.filter((b) => b.roomId === r.id && blocksSlot(b, now));
+          html += `<div class="tl-row">
+            <div class="tl-label">${esc(r.name)}<span style="font-size:11px;font-weight:500;color:var(--muted);">${r.type === "couple" ? "Cinema • 50k" : "Private • 30k"}</span></div>
+            <div class="tl-track" style="--hours:${hours};" data-room="${r.id}" title="Bấm vào khoảng trống để đặt ${r.name}">`;
+          active.forEach((b) => {
+            const st = effectiveStatus(b, now);
+            const s = Math.max(b.startMin, openMin);
+            const e = Math.min(b.endMin, CONFIG.CLOSE_HOUR * 60);
+            if (e <= s) return;
+            const leftPct = ((s - openMin) / totalMin) * 100;
+            const widthPct = ((e - s) / totalMin) * 100;
+            const label = staffAuthed
+              ? `${b.name} (${minToTime(b.startMin)}–${minToTime(b.endMin)})`
+              : `${st === "pending_payment" ? "Giữ 15p" : st === "pending_verify" ? "Chờ duyệt" : st === "checked_in" ? "Đang dùng" : "Đã đặt"}`;
+            html += `<div class="tl-block st-${st}" style="left:${leftPct}%;width:${widthPct}%;" title="${minToTime(b.startMin)}–${minToTime(b.endMin)} • ${STATUS_META[st].label}">${esc(label)}<span style="font-weight:500;opacity:.9;">${minToTime(b.startMin)}–${minToTime(b.endMin)}</span></div>`;
+          });
+          html += `</div></div>`;
+        });
+        $("timelineGrid").innerHTML = html;
+
+        document.querySelectorAll(".tl-track").forEach((track) => {
+          track.addEventListener("click", (ev) => {
+            if (ev.target.classList.contains("tl-block") || ev.target.closest(".tl-block")) return;
+            const rect = track.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+            const rawMin = openMin + ratio * totalMin;
+            const snapped = Math.min((CONFIG.CLOSE_HOUR - 1) * 60, Math.floor(rawMin / 30) * 30);
+            const room = roomById(track.dataset.room);
+            $("bDate").value = dateStr;
+            applyTypeUI(room.type);
+            $("bRoom").value = room.id;
+            $("bStart").value = snapped;
+            $("bPackage").value = "combo";
+            updateBookingPreview();
+            switchTab("dat-phong");
+          });
+        });
+      });
+    }
+
+    /* ================= TRA CỨU ================= */
+    async function handleLookup() {
+      const box = $("lookupResults");
+      box.innerHTML = `<p style="color:var(--muted);">Đang tìm...</p>`;
+      const list = await lookupBookings($("lookupInput").value);
+      if (!list.length) {
+        box.innerHTML = `<div class="notice notice-warn">Không tìm thấy đơn nào khớp. Kiểm tra lại mã vé (VD: CS7K2P) hoặc số điện thoại bạn đã đặt.</div>`;
+        return;
+      }
+      box.innerHTML = "";
+      list.forEach((b) => {
+        const st = effectiveStatus(b);
+        const meta = STATUS_META[st] || STATUS_META.pending_payment;
+        const room = roomById(b.roomId);
+        const div = document.createElement("div");
+        div.className = "booking-item";
+        div.innerHTML = `
+          <div class="bi-top">
+            <strong>#${esc(b.code)} — ${esc(room ? room.name : b.roomId)}</strong>
+            <span class="pill ${meta.cls}">${meta.label}</span>
+          </div>
+          <div style="font-size:13.5px;">
+            📅 ${fmtDateVN(b.date)} • <strong>${minToTime(b.startMin)}–${minToTime(b.endMin)}</strong> (${b.durationH}h)<br />
+            👤 ${esc(b.name)} • ${esc(b.phone)} • ${b.people} người<br />
+            💰 Tổng ${vnd(b.totalPrice)} • Cọc ${vnd(b.deposit)} • Còn lại ${vnd(b.remaining)}
+          </div>
+          <div class="bi-actions">
+            <button type="button" class="btn btn-amber btn-sm">Xem QR / Chi tiết</button>
+          </div>
+        `;
+        div.querySelector("button").onclick = () => openPayModal(b);
+        box.appendChild(div);
+      });
+    }
+
+    /* ================= NHÂN VIÊN / ADMIN ================= */
+    function renderStaff() {
+      const dateStr = $("stDate").value;
+      const filter = $("stFilter").value;
+      if (!dateStr) return;
+
+      subscribeDay(dateStr, (bookings) => {
+        const now = Date.now();
+        const enriched = bookings.map((b) => ({ ...b, eff: effectiveStatus(b, now) })).sort((a, b) => a.startMin - b.startMin);
+        const activeCount = enriched.filter((b) => ["pending_payment", "pending_verify", "confirmed", "checked_in"].includes(b.eff)).length;
+        const verifyCount = enriched.filter((b) => b.eff === "pending_verify").length;
+        const confirmedCount = enriched.filter((b) => b.eff === "confirmed" || b.eff === "checked_in").length;
+        const depositCollected = enriched.filter((b) => ["confirmed", "checked_in", "completed"].includes(b.eff)).reduce((s, b) => s + Number(b.deposit || 0), 0);
+
+        $("staffKpis").innerHTML = `
+          <div class="kpi"><div class="num">${activeCount}</div><div class="lbl">Đơn đang giữ/đặt</div></div>
+          <div class="kpi"><div class="num" style="color:var(--blue);">${verifyCount}</div><div class="lbl">Chờ duyệt bill</div></div>
+          <div class="kpi"><div class="num" style="color:var(--green);">${confirmedCount}</div><div class="lbl">Đã cọc / Đang ở</div></div>
+          <div class="kpi"><div class="num" style="font-size:22px;padding-top:6px;">${vnd(depositCollected)}</div><div class="lbl">Cọc đã thu</div></div>
+        `;
+
+        const filtered = enriched.filter((b) => {
+          if (filter === "all") return true;
+          if (filter === "cancelled") return b.eff === "cancelled" || b.eff === "expired";
+          return b.eff === filter;
+        });
+
+        const listEl = $("staffList");
+        if (!filtered.length) {
+          listEl.innerHTML = `<p style="color:var(--muted); text-align:center; padding:16px 0;">Chưa có đơn nào ở mục này trong ngày ${fmtDateVN(dateStr)}.</p>`;
+          return;
+        }
+        listEl.innerHTML = "";
+        filtered.forEach((b) => {
+          const meta = STATUS_META[b.eff] || STATUS_META.pending_payment;
+          const room = roomById(b.roomId);
+          const card = document.createElement("div");
+          card.className = "booking-item";
+          card.innerHTML = `
+            <div class="bi-top">
+              <strong>#${esc(b.code)} • ${esc(room ? room.name : b.roomId)} • ${minToTime(b.startMin)}–${minToTime(b.endMin)}</strong>
+              <span class="pill ${meta.cls}">${meta.label}</span>
+            </div>
+            <div style="font-size:13.5px;">
+              👤 <strong>${esc(b.name)}</strong> — <a href="tel:${esc(b.phone)}">${esc(b.phone)}</a> (${b.people} khách)<br />
+              📦 ${esc(b.pkgLabel)}${b.addonLabel ? " + " + esc(b.addonLabel) : ""}<br />
+              💰 Tổng <strong>${vnd(b.totalPrice)}</strong> | Cọc: <strong>${vnd(b.deposit)}</strong> | Thu tại quán: <strong>${vnd(b.remaining)}</strong>
+              ${b.note ? `<br />📝 <em>${esc(b.note)}</em>` : ""}
+            </div>
+            <div class="bi-actions">
+              ${(b.eff === "pending_payment" || b.eff === "pending_verify") ? `<button class="btn btn-green btn-sm" data-act="confirmed">✅ Duyệt đã nhận cọc</button>` : ""}
+              ${b.eff === "confirmed" ? `<button class="btn btn-blue btn-sm" data-act="checked_in">🚪 Khách nhận phòng</button>` : ""}
+              ${(b.eff === "checked_in" || b.eff === "confirmed") ? `<button class="btn btn-outline btn-sm" data-act="completed">🏁 Hoàn tất / Trả phòng</button>` : ""}
+              ${["pending_payment", "pending_verify", "confirmed", "checked_in"].includes(b.eff) ? `<button class="btn btn-amber btn-sm" data-move="1">🔁 Đổi phòng/giờ</button>` : ""}
+              ${["pending_payment", "pending_verify", "confirmed"].includes(b.eff) ? `<button class="btn btn-danger btn-sm" data-act="cancelled">✕ Hủy</button>` : ""}
+            </div>
+          `;
+          card.querySelectorAll("[data-act]").forEach((btn) => {
+            btn.onclick = async () => {
+              const nextSt = btn.dataset.act;
+              if (nextSt === "cancelled" && !confirm(`Hủy đơn #${b.code} (${b.name}) và mở lại phòng?`)) return;
+              try {
+                await mutateBookingAtomic(dateStr, b.code, (item) => {
+                  item.status = nextSt;
+                  if (nextSt === "confirmed") item.expiresAt = null;
+                  return item;
+                });
+                if (!useFirebase) renderStaff();
+              } catch (e) { alert(e.message); }
+            };
+          });
+          const moveBtn = card.querySelector("[data-move]");
+          if (moveBtn) moveBtn.onclick = () => openMoveModal(b);
+          listEl.appendChild(card);
+        });
+      });
+    }
+
+    function openMoveModal(b) {
+      let optsRoom = ROOMS.map((r) => `<option value="${r.id}" ${r.id === b.roomId ? "selected" : ""}>${r.name} (${r.type === "couple" ? "Couple" : "Private"})</option>`).join("");
+      let optsStart = "";
+      for (let m = CONFIG.OPEN_HOUR * 60; m <= (CONFIG.CLOSE_HOUR - 1) * 60; m += 30) {
+        optsStart += `<option value="${m}" ${m === b.startMin ? "selected" : ""}>${minToTime(m)}</option>`;
+      }
+      let optsDur = "";
+      for (let h = 1; h <= 8; h++) {
+        optsDur += `<option value="${h}" ${h === b.durationH ? "selected" : ""}>${h} tiếng</option>`;
+      }
+      $("moveModalBody").innerHTML = `
+        <p style="font-size:13.5px; margin-top:0;">Đơn <strong>#${esc(b.code)}</strong> — ${esc(b.name)} (${fmtDateVN(b.date)})</p>
+        <div style="display:grid; gap:10px;">
+          <div><label class="field">Phòng mới</label><select id="mvRoom">${optsRoom}</select></div>
+          <div><label class="field">Giờ bắt đầu mới</label><select id="mvStart">${optsStart}</select></div>
+          <div><label class="field">Thời lượng</label><select id="mvDur">${optsDur}</select></div>
+          <button type="button" class="btn btn-primary btn-block" id="btnDoMove">Lưu thay đổi (có kiểm tra trùng)</button>
+        </div>
+      `;
+      $("moveModal").classList.add("open");
+      $("btnDoMove").onclick = async () => {
+        const roomId = $("mvRoom").value;
+        const startMin = Number($("mvStart").value);
+        const durationH = Number($("mvDur").value);
+        const endMin = startMin + durationH * 60;
+        if (endMin > CONFIG.CLOSE_HOUR * 60) return alert(`Vượt quá giờ đóng cửa ${CONFIG.CLOSE_HOUR}:00!`);
+        try {
+          await mutateBookingAtomic(b.date, b.code, (item, map, now) => {
+            const conflict = Object.values(map).find(
+              (other) => other.code !== b.code && other.roomId === roomId && blocksSlot(other, now) && overlaps(startMin, endMin, other.startMin, other.endMin)
+            );
+            if (conflict) throw new Error(`Trùng với đơn #${conflict.code} (${minToTime(conflict.startMin)}–${minToTime(conflict.endMin)}) ở phòng ${roomId}!`);
+            item.roomId = roomId;
+            item.roomType = roomById(roomId).type;
+            item.startMin = startMin;
+            item.endMin = endMin;
+            item.durationH = durationH;
+            return item;
+          });
+          $("moveModal").classList.remove("open");
+          if (!useFirebase) renderStaff();
+        } catch (e) { alert(e.message); }
+      };
+    }
+
+    function openWalkInModal() {
+      const dateStr = $("stDate").value || localDateStr();
+      let optsRoom = ROOMS.map((r) => `<option value="${r.id}">${r.name}</option>`).join("");
+      let optsStart = "";
+      for (let m = CONFIG.OPEN_HOUR * 60; m <= (CONFIG.CLOSE_HOUR - 1) * 60; m += 30) optsStart += `<option value="${m}">${minToTime(m)}</option>`;
+      $("walkInBody").innerHTML = `
+        <div style="display:grid; gap:10px;">
+          <div class="grid-2">
+            <div><label class="field">Phòng</label><select id="wiRoom">${optsRoom}</select></div>
+            <div><label class="field">Giờ vào</label><select id="wiStart">${optsStart}</select></div>
+          </div>
+          <div class="grid-2">
+            <div><label class="field">Số giờ</label><select id="wiDur"><option value="1">1h</option><option value="2">2h</option><option value="3" selected>3h</option><option value="4">4h</option><option value="5">5h</option></select></div>
+            <div><label class="field">Số khách</label><input type="text" id="wiPeople" value="2" /></div>
+          </div>
+          <div class="grid-2">
+            <div><label class="field">Tên khách</label><input type="text" id="wiName" placeholder="Khách walk-in" /></div>
+            <div><label class="field">SĐT</label><input type="tel" id="wiPhone" placeholder="09..." /></div>
+          </div>
+          <div><label class="field">Trạng thái ban đầu</label><select id="wiStatus"><option value="confirmed">Đã cọc / Chốt lịch</option><option value="checked_in">Đang vào phòng ngay</option></select></div>
+          <div><label class="field">Ghi chú / Tiền thu</label><input type="text" id="wiNote" placeholder="VD: Combo 2p, đã CK 30k..." /></div>
+          <button type="button" class="btn btn-green btn-block" id="btnSaveWi">Lưu đơn (chống trùng)</button>
+        </div>
+      `;
+      $("walkInModal").classList.add("open");
+      $("btnSaveWi").onclick = async () => {
+        const room = roomById($("wiRoom").value);
+        const startMin = Number($("wiStart").value);
+        const durationH = Number($("wiDur").value);
+        const endMin = startMin + durationH * 60;
+        const people = Math.max(1, Number($("wiPeople").value) || 2);
+        const calc = calcBookingPrice({ roomType: room.type, pkg: durationH >= 3 ? "combo" : "hourly", people: Math.min(people, room.maxPeople), durationH, dateStr, startMin, addonId: "" });
+        if (endMin > CONFIG.CLOSE_HOUR * 60) return alert(`Vượt quá giờ đóng cửa ${CONFIG.CLOSE_HOUR}:00!`);
+        try {
+          await createBookingAtomic({
+            date: dateStr,
+            roomId: room.id,
+            roomType: room.type,
+            startMin,
+            endMin,
+            durationH,
+            people,
+            pkg: durationH >= 3 ? "combo" : "hourly",
+            pkgLabel: `Walk-in / Zalo (${durationH}h)`,
+            addonLabel: "",
+            totalPrice: calc.total,
+            deposit: room.deposit,
+            remaining: calc.remaining,
+            name: $("wiName").value.trim() || "Khách Walk-in",
+            phone: $("wiPhone").value.replace(/\D/g, "") || "0000000000",
+            note: $("wiNote").value.trim(),
+            status: $("wiStatus").value,
+            source: "staff",
+          });
+          $("walkInModal").classList.remove("open");
+          if (!useFirebase) renderStaff();
+        } catch (e) { alert(e.message); }
+      };
+    }
+
+    /* ================= KHỞI ĐỘNG ================= */
+    (async function boot() {
+      $("hdrHours").textContent = `${String(CONFIG.OPEN_HOUR).padStart(2, "0")}:00 – ${String(CONFIG.CLOSE_HOUR).padStart(2, "0")}:00`;
+      const today = localDateStr();
+      $("bDate").value = today;
+      $("bDate").min = today;
+      $("schDate").value = today;
+      $("stDate").value = today;
+
+      populateStartOptions($("bStart"));
+      populatePeopleOptions();
+      populateRoomOptions();
+
+      await initStorage();
+      if (useFirebase) subscribeDay(today, () => updateBookingPreview());
+      updateBookingPreview();
+
+      // Sự kiện tab
+      document.querySelectorAll("nav.tabs button").forEach((b) => (b.onclick = () => switchTab(b.dataset.tab)));
+      const hash = location.hash.replace("#", "");
+      if (["dat-phong", "lich", "tra-cuu", "bang-gia", "nhan-vien"].includes(hash)) switchTab(hash);
+
+      // Sự kiện form đặt
+      document.querySelectorAll(".type-card").forEach((c) => (c.onclick = () => applyTypeUI(c.dataset.type)));
+      ["bDate", "bStart", "bPeople", "bPackage", "bDuration", "bRoom", "bAddon"].forEach((id) => {
+        $(id).addEventListener("change", () => {
+          if (id === "bDate" && useFirebase) subscribeDay($("bDate").value, () => updateBookingPreview());
+          updateBookingPreview();
+        });
+      });
+      $("btnSubmitBooking").onclick = handleBookingSubmit;
+
+      // Sự kiện lịch
+      $("schDate").onchange = renderSchedule;
+      $("btnToday").onclick = () => { $("schDate").value = localDateStr(); renderSchedule(); };
+      $("btnTomorrow").onclick = () => { $("schDate").value = addDays(localDateStr(), 1); renderSchedule(); };
+      $("btnRefreshSch").onclick = async () => { await fetchDay($("schDate").value); renderSchedule(); };
+
+      // Sự kiện tra cứu
+      $("btnLookup").onclick = handleLookup;
+      $("lookupInput").addEventListener("keydown", (e) => { if (e.key === "Enter") handleLookup(); });
+
+      // Sự kiện nhân viên
+      $("btnStaffLogin").onclick = () => {
+        if ($("staffPin").value === CONFIG.STAFF_PIN) {
+          staffAuthed = true;
+          $("staffLoginCard").style.display = "none";
+          $("staffPanel").style.display = "block";
+          renderStaff();
+        } else {
+          $("staffLoginErr").textContent = "Sai mã PIN.";
+        }
+      };
+      $("staffPin").addEventListener("keydown", (e) => { if (e.key === "Enter") $("btnStaffLogin").click(); });
+      $("btnStaffLogout").onclick = () => { staffAuthed = false; $("staffPanel").style.display = "none"; $("staffLoginCard").style.display = "block"; $("staffPin").value = ""; };
+      $("stDate").onchange = renderStaff;
+      $("stFilter").onchange = renderStaff;
+      $("btnWalkIn").onclick = openWalkInModal;
+      $("btnExportJson").onclick = () => {
+        const data = useFirebase ? dayCache : readAllLocal();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `cooper-station-backup-${localDateStr()}.json`;
+        a.click();
+      };
+
+      // Đóng modal
+      document.querySelectorAll(".modal-close").forEach((b) => (b.onclick = () => $(b.dataset.close).classList.remove("open")));
+      document.querySelectorAll(".modal-bg").forEach((bg) => bg.addEventListener("click", (e) => { if (e.target === bg) bg.classList.remove("open"); }));
+    })();
+  </script>
+</body>
+</html>
